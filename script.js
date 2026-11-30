@@ -1,10 +1,16 @@
-const settingsToggle = document.querySelector("#settings-toggle");
-const settingsMenu = document.querySelector("#settings-menu");
-const themeOptions = document.querySelectorAll("[data-theme-choice]");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIconSun = document.querySelector(".theme-icon-sun");
+const themeIconMoon = document.querySelector(".theme-icon-moon");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const navToggle = document.querySelector("#nav-toggle");
 const navPanel = document.querySelector("#section-nav-panel");
 const navQuery = window.matchMedia("(max-width: 760px)");
+
+/** TalkToBen origins keyed by API language (`?lang=`). */
+const TALKTOBEN_ORIGINS = {
+  go: "https://talktoben.ai",
+  python: "https://python.talktoben.ai",
+};
 
 function currentWhoisbenTheme() {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -17,11 +23,11 @@ function applyTheme(theme) {
   } else {
     delete document.documentElement.dataset.theme;
   }
-  themeOptions.forEach((button) => {
-    const selected = button.dataset.themeChoice === (light ? "light" : "dark");
-    button.setAttribute("aria-checked", selected ? "true" : "false");
-    button.tabIndex = selected ? 0 : -1;
-  });
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  }
+  if (themeIconSun) themeIconSun.hidden = light;
+  if (themeIconMoon) themeIconMoon.hidden = !light;
   if (themeMeta) {
     themeMeta.setAttribute("content", light ? "#eef1f4" : "#1a1e23");
   }
@@ -31,19 +37,13 @@ function applyTheme(theme) {
   syncAskBenLinks();
 }
 
-/** Keep TalkToBen embed URL + Open full site in sync with theme / ?for=. */
+/** Keep TalkToBen embed URL + Open full site in sync with theme / ?for= / ?lang=. */
 function syncAskBenLinks() {
   const openSite = document.querySelector(".ask-ben-open-site");
   if (openSite) {
-    openSite.href = talktobenUrl("https://talktoben.ai");
+    openSite.href = talktobenUrl("/");
   }
   syncAskBenTheme();
-}
-
-function setSettingsOpen(open) {
-  if (!settingsToggle || !settingsMenu) return;
-  settingsToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  settingsMenu.hidden = !open;
 }
 
 function setNavOpen(open) {
@@ -54,71 +54,14 @@ function setNavOpen(open) {
   navPanel.classList.toggle("is-open", show);
 }
 
-if (settingsToggle && settingsMenu) {
+if (themeToggle) {
   applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
-  settingsToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const open = settingsToggle.getAttribute("aria-expanded") !== "true";
-    setSettingsOpen(open);
-    if (open) setNavOpen(false);
+  themeToggle.addEventListener("click", () => {
+    applyTheme(currentWhoisbenTheme() === "light" ? "dark" : "light");
   });
-
-  themeOptions.forEach((button) => {
-    button.addEventListener("click", () => {
-      applyTheme(button.dataset.themeChoice);
-    });
-  });
-
-  document.querySelector(".theme-switch")?.addEventListener("keydown", (event) => {
-    const options = [...themeOptions];
-    if (!options.length) return;
-    const current = Math.max(
-      0,
-      options.findIndex((button) => button.getAttribute("aria-checked") === "true")
-    );
-    let next = null;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      next = (current + 1) % options.length;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      next = (current - 1 + options.length) % options.length;
-    } else if (event.key === "Home") {
-      next = 0;
-    } else if (event.key === "End") {
-      next = options.length - 1;
-    }
-    if (next === null) return;
-    event.preventDefault();
-    applyTheme(options[next].dataset.themeChoice);
-    options[next].focus();
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Node)) return;
-    if (!settingsMenu.hidden && !settingsMenu.contains(event.target) && !settingsToggle.contains(event.target)) {
-      setSettingsOpen(false);
-    }
-    if (
-      navPanel &&
-      navPanel.classList.contains("is-open") &&
-      !navPanel.contains(event.target) &&
-      !navToggle.contains(event.target)
-    ) {
-      setNavOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    if (navPanel && navPanel.classList.contains("is-open")) {
-      setNavOpen(false);
-      navToggle.focus();
-      return;
-    }
-    if (settingsMenu.hidden) return;
-    setSettingsOpen(false);
-    settingsToggle.focus();
-  });
+} else {
+  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
 }
 
 if (navToggle && navPanel) {
@@ -126,7 +69,6 @@ if (navToggle && navPanel) {
     event.stopPropagation();
     const open = navToggle.getAttribute("aria-expanded") !== "true";
     setNavOpen(open);
-    if (open) setSettingsOpen(false);
   });
 
   navPanel.querySelectorAll("a").forEach((link) => {
@@ -138,13 +80,31 @@ if (navToggle && navPanel) {
   navQuery.addEventListener("change", () => {
     if (!navQuery.matches) setNavOpen(false);
   });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (
+      navPanel.classList.contains("is-open") &&
+      !navPanel.contains(event.target) &&
+      !navToggle.contains(event.target)
+    ) {
+      setNavOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (navPanel.classList.contains("is-open")) {
+      setNavOpen(false);
+      navToggle.focus();
+    }
+  });
 }
 
 const askBenToggle = document.querySelector("#ask-ben-toggle");
 const askBenPanel = document.querySelector("#ask-ben-panel");
 const askBenClose = document.querySelector("#ask-ben-close");
 const askBenFrame = document.querySelector("#ask-ben-frame");
-const askBenOpenSite = document.querySelector(".ask-ben-open-site");
 
 /** Audience slug from ?for= — same rules as talktoben.ai (lowercase [a-z][a-z0-9-]*). */
 function talktobenAudienceId() {
@@ -155,12 +115,32 @@ function talktobenAudienceId() {
   return raw;
 }
 
-/** Embed / full-site URL, carrying whoisben's ?for= and color mode. */
-function talktobenUrl(base) {
-  const url = new URL(base, window.location.href);
+/**
+ * API language from ?lang= (`go` | `python`). Unknown values fall back to Go.
+ * Add entries to TALKTOBEN_ORIGINS when new twins ship.
+ */
+function talktobenLang() {
+  const raw = new URLSearchParams(window.location.search).get("lang")?.trim().toLowerCase() ?? "";
+  if (Object.prototype.hasOwnProperty.call(TALKTOBEN_ORIGINS, raw)) {
+    return raw;
+  }
+  return "go";
+}
+
+function talktobenOrigin() {
+  return TALKTOBEN_ORIGINS[talktobenLang()] ?? TALKTOBEN_ORIGINS.go;
+}
+
+/** Embed / full-site URL, carrying whoisben's ?for=, ?lang=, and color mode. */
+function talktobenUrl(pathname = "/") {
+  const url = new URL(pathname, talktobenOrigin());
   const audience = talktobenAudienceId();
   if (audience) {
     url.searchParams.set("for", audience);
+  }
+  const lang = talktobenLang();
+  if (lang !== "go") {
+    url.searchParams.set("lang", lang);
   }
   url.searchParams.set("theme", currentWhoisbenTheme());
   return url.toString();
@@ -186,8 +166,7 @@ function setAskBenOpen(open) {
   askBenPanel.hidden = !open;
   if (open) {
     if (askBenFrame && !askBenFrame.getAttribute("src")) {
-      const src = askBenFrame.dataset.src;
-      if (src) askBenFrame.src = talktobenUrl(src);
+      askBenFrame.src = talktobenUrl("/embed");
     } else {
       syncAskBenTheme();
     }
@@ -208,7 +187,6 @@ if (askBenToggle && askBenPanel) {
     const open = askBenToggle.getAttribute("aria-expanded") !== "true";
     setAskBenOpen(open);
     if (open) {
-      setSettingsOpen(false);
       setNavOpen(false);
     }
   });

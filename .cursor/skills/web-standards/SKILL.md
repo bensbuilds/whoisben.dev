@@ -24,11 +24,12 @@ This is a static résumé page. Change only what was asked, and keep the visible
 
 - `script.js` stays `type="module"`.
 - Light mode is `html[data-theme="light"]`. Dark mode is the absence of that attribute. The head script reads `whoisben-theme` before paint.
-- Light and Dark stay a `radiogroup`. Arrow keys move the selection. Only the selected option is in the tab order.
+- Theme control is a single sun/moon toggle (`#theme-toggle`): sun in dark mode, moon in light mode (same pattern as talktoben.ai).
+- `?lang=go|python` selects which TalkToBen twin the Ask Ben embed / Open full site use (default Go). Forward `theme` and `for` as today.
 - Keep `:focus-visible` outlines and the reduced-motion override for smooth scrolling.
 - Light dividers use `#d3dae0`. Dark hairlines use `#262b31` (`--rule-seen`). The header background stays opaque `var(--bg)`.
 - Under 760px the header is `position: static`, navigation is the menu button, and the action links are one full-width stack. Dark-mode downloads in that layout use the contact-chip colors.
-- Print stays a light document and hides the menu, settings, and downloads.
+- Print stays a light document and hides the menu, theme toggle, and downloads.
 
 ## Do not add back
 
