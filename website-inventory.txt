@@ -1,0 +1,13 @@
+index.html
+styles.css
+script.js
+talktoben-links.js
+favicon.png
+images/portraits/portrait.jpg
+images/logos/earnin.svg
+images/logos/ge.svg
+images/logos/honda.svg
+images/logos/marathon.svg
+images/logos/uc.svg
+files/Benjamin_Gregg_Resume.pdf
+files/Benjamin_Gregg_Resume.docx

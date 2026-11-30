@@ -34,22 +34,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          required_files=(
-            index.html
-            styles.css
-            script.js
-            talktoben-links.js
-            favicon.png
-            images/portraits/portrait.jpg
-            images/logos/earnin.svg
-            images/logos/ge.svg
-            images/logos/honda.svg
-            images/logos/marathon.svg
-            images/logos/uc.svg
-            files/Benjamin_Gregg_Resume.pdf
-            files/Benjamin_Gregg_Resume.docx
-          )
-
+          mapfile -t required_files < <(grep -v '^[[:space:]]*$' website-inventory.txt | sed 's#^\./##')
           for file in "${required_files[@]}"; do
             test -s "$file" || {
               echo "::error::Required file missing or empty: $file"
@@ -74,7 +59,7 @@ jobs:
           cp -R files "$RUNNER_TEMP/site/"
 
       - name: Connect to AWS
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
