@@ -618,6 +618,7 @@ html[data-theme="light"] .portrait {
 .experience,
 .internships,
 .education,
+.ask-ben,
 .about-site,
 .site-footer,
 .job {
@@ -628,6 +629,7 @@ html[data-theme="light"] .portrait {
 .experience,
 .internships,
 .education,
+.ask-ben,
 .about-site {
   padding: 1.45rem 0 1.6rem;
   scroll-margin-top: 66px;
@@ -645,12 +647,41 @@ h2 {
 .experience h2::after,
 .internships h2::after,
 .education h2::after,
+.ask-ben h2::after,
 .about-site h2::after {
   content: "";
   display: block;
   height: var(--rule-size, 1px);
   margin-top: calc(6px + var(--rule-shift, 0px));
   background: var(--rule-seen);
+}
+
+.ask-ben-lead {
+  max-width: 52rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ask-ben-lead a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ask-ben-lead a:hover {
+  color: var(--text);
+}
+
+.ask-ben-frame {
+  display: block;
+  width: 100%;
+  height: min(70vh, 36rem);
+  min-height: 28rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--intro-bg);
 }
 
 .about-site-copy {
@@ -1089,6 +1120,7 @@ h2 {
 
 @media print {
   .skip-link,
+  .ask-ben,
   .about-site,
   .downloads,
   .settings,
