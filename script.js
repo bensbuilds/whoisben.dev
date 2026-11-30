@@ -126,6 +126,45 @@ if (navToggle && navPanel) {
   });
 }
 
+const askBenToggle = document.querySelector("#ask-ben-toggle");
+const askBenPanel = document.querySelector("#ask-ben-panel");
+const askBenClose = document.querySelector("#ask-ben-close");
+const askBenFrame = document.querySelector("#ask-ben-frame");
+
+function setAskBenOpen(open) {
+  if (!askBenToggle || !askBenPanel) return;
+  askBenToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  askBenPanel.hidden = !open;
+  if (open) {
+    if (askBenFrame && !askBenFrame.getAttribute("src")) {
+      const src = askBenFrame.dataset.src;
+      if (src) askBenFrame.src = src;
+    }
+    askBenClose?.focus();
+  } else {
+    askBenToggle.focus();
+  }
+}
+
+if (askBenToggle && askBenPanel) {
+  askBenToggle.addEventListener("click", () => {
+    const open = askBenToggle.getAttribute("aria-expanded") !== "true";
+    setAskBenOpen(open);
+    if (open) {
+      setSettingsOpen(false);
+      setNavOpen(false);
+    }
+  });
+
+  askBenClose?.addEventListener("click", () => setAskBenOpen(false));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && askBenToggle.getAttribute("aria-expanded") === "true") {
+      setAskBenOpen(false);
+    }
+  });
+}
+
 const sectionRules = document.querySelectorAll(
   ".skills h2, .experience h2, .internships h2, .education h2, .about-site h2"
 );

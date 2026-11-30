@@ -617,6 +617,67 @@
       </div>
     </footer>
 
+    <div class="ask-ben-widget">
+      <div
+        class="ask-ben-panel"
+        id="ask-ben-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="ask-ben-title"
+        hidden
+      >
+        <div class="ask-ben-panel-head">
+          <h2 id="ask-ben-title">TalkToBen <span class="ask-ben-brand-ai">AI</span></h2>
+          <a
+            class="ask-ben-open-site"
+            href="https://talktoben.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open full site<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+          <button type="button" class="ask-ben-close" id="ask-ben-close" aria-label="Close chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                d="M6 6l12 12M18 6L6 18"
+              />
+            </svg>
+          </button>
+        </div>
+        <iframe
+          class="ask-ben-frame"
+          id="ask-ben-frame"
+          title="TalkToBen AI chat"
+          data-src="https://talktoben.ai/embed"
+          referrerpolicy="no-referrer-when-downgrade"
+          allow="clipboard-write"
+        ></iframe>
+      </div>
+      <button
+        type="button"
+        class="ask-ben-toggle"
+        id="ask-ben-toggle"
+        aria-controls="ask-ben-panel"
+        aria-expanded="false"
+        aria-label="Talk to Ben"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H11l-4 3.2V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"
+          />
+        </svg>
+        <span class="ask-ben-toggle-label">Talk to Ben</span>
+      </button>
+    </div>
+
     <script src="script.js" type="module"></script>
   </body>
 </html>
