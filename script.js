@@ -130,6 +130,26 @@ const askBenToggle = document.querySelector("#ask-ben-toggle");
 const askBenPanel = document.querySelector("#ask-ben-panel");
 const askBenClose = document.querySelector("#ask-ben-close");
 const askBenFrame = document.querySelector("#ask-ben-frame");
+const askBenOpenSite = document.querySelector(".ask-ben-open-site");
+
+/** Audience slug from ?for= — same rules as talktoben.ai (lowercase [a-z][a-z0-9-]*). */
+function talktobenAudienceId() {
+  const raw = new URLSearchParams(window.location.search).get("for")?.trim().toLowerCase() ?? "";
+  if (!raw || raw.length > 64 || !/^[a-z][a-z0-9-]*$/.test(raw)) {
+    return "";
+  }
+  return raw;
+}
+
+/** Embed / full-site URL, carrying whoisben's ?for= when valid. */
+function talktobenUrl(base) {
+  const url = new URL(base, window.location.href);
+  const audience = talktobenAudienceId();
+  if (audience) {
+    url.searchParams.set("for", audience);
+  }
+  return url.toString();
+}
 
 function setAskBenOpen(open) {
   if (!askBenToggle || !askBenPanel) return;
@@ -138,12 +158,16 @@ function setAskBenOpen(open) {
   if (open) {
     if (askBenFrame && !askBenFrame.getAttribute("src")) {
       const src = askBenFrame.dataset.src;
-      if (src) askBenFrame.src = src;
+      if (src) askBenFrame.src = talktobenUrl(src);
     }
     askBenClose?.focus();
   } else {
     askBenToggle.focus();
   }
+}
+
+if (askBenOpenSite?.href) {
+  askBenOpenSite.href = talktobenUrl(askBenOpenSite.href);
 }
 
 if (askBenToggle && askBenPanel) {
