@@ -771,15 +771,6 @@ h2 {
   height: 1.05rem;
 }
 
-.ask-ben-note {
-  margin: 0;
-  padding: 0.45rem 0.9rem 0.55rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.4;
-  border-bottom: 1px solid var(--rule-seen);
-}
-
 .ask-ben-frame {
   display: block;
   width: 100%;
