@@ -38,6 +38,7 @@ jobs:
             index.html
             styles.css
             script.js
+            talktoben-links.js
             favicon.png
             images/portraits/portrait.jpg
             images/logos/earnin.svg
@@ -56,10 +57,18 @@ jobs:
             }
           done
 
+          node --check talktoben-links.js
           node --check script.js
+          node --test --experimental-test-coverage \
+            --test-coverage-include=talktoben-links.js \
+            --test-coverage-exclude='**/*.test.js' \
+            --test-coverage-lines=100 \
+            --test-coverage-functions=100 \
+            --test-coverage-branches=100 \
+            talktoben-links.test.js
 
           mkdir -p "$RUNNER_TEMP/site"
-          cp index.html styles.css script.js favicon.png "$RUNNER_TEMP/site/"
+          cp index.html styles.css script.js talktoben-links.js favicon.png "$RUNNER_TEMP/site/"
           mkdir -p "$RUNNER_TEMP/site/images"
           cp -R images/portraits images/logos "$RUNNER_TEMP/site/images/"
           cp -R files "$RUNNER_TEMP/site/"

@@ -1,3 +1,5 @@
+import { talktobenUrl as buildTalktobenUrl } from "./talktoben-links.js";
+
 const themeToggle = document.querySelector("#theme-toggle");
 const themeIconSun = document.querySelector(".theme-icon-sun");
 const themeIconMoon = document.querySelector(".theme-icon-moon");
@@ -5,12 +7,6 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const navToggle = document.querySelector("#nav-toggle");
 const navPanel = document.querySelector("#section-nav-panel");
 const navQuery = window.matchMedia("(max-width: 760px)");
-
-/** TalkToBen origins keyed by API language (`?lang=`). */
-const TALKTOBEN_ORIGINS = {
-  go: "https://talktoben.ai",
-  python: "https://python.talktoben.ai",
-};
 
 function currentWhoisbenTheme() {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -33,7 +29,9 @@ function applyTheme(theme) {
   }
   try {
     localStorage.setItem("whoisben-theme", light ? "light" : "dark");
-  } catch {}
+  } catch {
+    /* private mode / storage blocked */
+  }
   syncAskBenLinks();
 }
 
@@ -41,9 +39,18 @@ function applyTheme(theme) {
 function syncAskBenLinks() {
   const openSite = document.querySelector(".ask-ben-open-site");
   if (openSite) {
-    openSite.href = talktobenUrl("/");
+    openSite.href = talktobenPageUrl("/");
   }
   syncAskBenTheme();
+}
+
+/** Embed / full-site URL from the current whoisben query + theme. */
+function talktobenPageUrl(pathname = "/") {
+  return buildTalktobenUrl({
+    pathname,
+    search: window.location.search,
+    theme: currentWhoisbenTheme(),
+  });
 }
 
 function setNavOpen(open) {
@@ -54,14 +61,12 @@ function setNavOpen(open) {
   navPanel.classList.toggle("is-open", show);
 }
 
-if (themeToggle) {
-  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+applyTheme(currentWhoisbenTheme());
 
+if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     applyTheme(currentWhoisbenTheme() === "light" ? "dark" : "light");
   });
-} else {
-  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
 }
 
 if (navToggle && navPanel) {
@@ -106,46 +111,6 @@ const askBenPanel = document.querySelector("#ask-ben-panel");
 const askBenClose = document.querySelector("#ask-ben-close");
 const askBenFrame = document.querySelector("#ask-ben-frame");
 
-/** Audience slug from ?for= — same rules as talktoben.ai (lowercase [a-z][a-z0-9-]*). */
-function talktobenAudienceId() {
-  const raw = new URLSearchParams(window.location.search).get("for")?.trim().toLowerCase() ?? "";
-  if (!raw || raw.length > 64 || !/^[a-z][a-z0-9-]*$/.test(raw)) {
-    return "";
-  }
-  return raw;
-}
-
-/**
- * API language from ?lang= (`go` | `python`). Unknown values fall back to Go.
- * Add entries to TALKTOBEN_ORIGINS when new twins ship.
- */
-function talktobenLang() {
-  const raw = new URLSearchParams(window.location.search).get("lang")?.trim().toLowerCase() ?? "";
-  if (Object.prototype.hasOwnProperty.call(TALKTOBEN_ORIGINS, raw)) {
-    return raw;
-  }
-  return "go";
-}
-
-function talktobenOrigin() {
-  return TALKTOBEN_ORIGINS[talktobenLang()] ?? TALKTOBEN_ORIGINS.go;
-}
-
-/** Embed / full-site URL, carrying whoisben's ?for=, ?lang=, and color mode. */
-function talktobenUrl(pathname = "/") {
-  const url = new URL(pathname, talktobenOrigin());
-  const audience = talktobenAudienceId();
-  if (audience) {
-    url.searchParams.set("for", audience);
-  }
-  const lang = talktobenLang();
-  if (lang !== "go") {
-    url.searchParams.set("lang", lang);
-  }
-  url.searchParams.set("theme", currentWhoisbenTheme());
-  return url.toString();
-}
-
 /** Push the current whoisben theme into an already-loaded TalkToBen iframe. */
 function syncAskBenTheme() {
   const frame = document.querySelector("#ask-ben-frame");
@@ -153,7 +118,9 @@ function syncAskBenTheme() {
   let origin = "*";
   try {
     origin = new URL(frame.src, window.location.href).origin;
-  } catch {}
+  } catch {
+    /* malformed iframe src — fall back to wildcard target */
+  }
   frame.contentWindow.postMessage(
     { type: "talktoben:set-theme", theme: currentWhoisbenTheme() },
     origin
@@ -166,7 +133,7 @@ function setAskBenOpen(open) {
   askBenPanel.hidden = !open;
   if (open) {
     if (askBenFrame && !askBenFrame.getAttribute("src")) {
-      askBenFrame.src = talktobenUrl("/embed");
+      askBenFrame.src = talktobenPageUrl("/embed");
     } else {
       syncAskBenTheme();
     }
