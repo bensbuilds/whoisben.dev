@@ -22,7 +22,8 @@ This is a static résumé page. Change only what was asked, and keep the visible
 
 ## CSS and JavaScript
 
-- `script.js` stays `type="module"`.
+- `script.js` stays `type="module"`. Pure TalkToBen URL helpers live in `talktoben-links.js` (JSDoc on exports) and are imported by `script.js`.
+- Unit-test helpers with Node’s built-in runner: `node --test --experimental-test-coverage --test-coverage-include=talktoben-links.js --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 talktoben-links.test.js`. Deploy CI runs the same gate. Do not publish `*.test.js` to S3.
 - Light mode is `html[data-theme="light"]`. Dark mode is the absence of that attribute. The head script reads `whoisben-theme` before paint.
 - Theme control is a single sun/moon toggle (`#theme-toggle`): sun in dark mode, moon in light mode (same pattern as talktoben.ai).
 - `?lang=go|python` selects which TalkToBen twin the Ask Ben embed / Open full site use (default Go). Forward `theme` and `for` as today.
