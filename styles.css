@@ -730,6 +730,10 @@ h2 {
   line-height: 1.2;
 }
 
+.ask-ben-brand-ai {
+  color: var(--accent);
+}
+
 .ask-ben-open-site {
   margin-left: auto;
   color: var(--accent);
