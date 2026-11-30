@@ -6,6 +6,10 @@ const navToggle = document.querySelector("#nav-toggle");
 const navPanel = document.querySelector("#section-nav-panel");
 const navQuery = window.matchMedia("(max-width: 760px)");
 
+function currentWhoisbenTheme() {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
 function applyTheme(theme) {
   const light = theme === "light";
   if (light) {
@@ -24,6 +28,16 @@ function applyTheme(theme) {
   try {
     localStorage.setItem("whoisben-theme", light ? "light" : "dark");
   } catch {}
+  syncAskBenLinks();
+}
+
+/** Keep TalkToBen embed URL + Open full site in sync with theme / ?for=. */
+function syncAskBenLinks() {
+  const openSite = document.querySelector(".ask-ben-open-site");
+  if (openSite) {
+    openSite.href = talktobenUrl("https://talktoben.ai");
+  }
+  syncAskBenTheme();
 }
 
 function setSettingsOpen(open) {
@@ -141,14 +155,29 @@ function talktobenAudienceId() {
   return raw;
 }
 
-/** Embed / full-site URL, carrying whoisben's ?for= when valid. */
+/** Embed / full-site URL, carrying whoisben's ?for= and color mode. */
 function talktobenUrl(base) {
   const url = new URL(base, window.location.href);
   const audience = talktobenAudienceId();
   if (audience) {
     url.searchParams.set("for", audience);
   }
+  url.searchParams.set("theme", currentWhoisbenTheme());
   return url.toString();
+}
+
+/** Push the current whoisben theme into an already-loaded TalkToBen iframe. */
+function syncAskBenTheme() {
+  const frame = document.querySelector("#ask-ben-frame");
+  if (!frame?.contentWindow || !frame.getAttribute("src")) return;
+  let origin = "*";
+  try {
+    origin = new URL(frame.src, window.location.href).origin;
+  } catch {}
+  frame.contentWindow.postMessage(
+    { type: "talktoben:set-theme", theme: currentWhoisbenTheme() },
+    origin
+  );
 }
 
 function setAskBenOpen(open) {
@@ -159,6 +188,8 @@ function setAskBenOpen(open) {
     if (askBenFrame && !askBenFrame.getAttribute("src")) {
       const src = askBenFrame.dataset.src;
       if (src) askBenFrame.src = talktobenUrl(src);
+    } else {
+      syncAskBenTheme();
     }
     askBenClose?.focus();
   } else {
@@ -166,9 +197,11 @@ function setAskBenOpen(open) {
   }
 }
 
-if (askBenOpenSite?.href) {
-  askBenOpenSite.href = talktobenUrl(askBenOpenSite.href);
-}
+syncAskBenLinks();
+
+askBenFrame?.addEventListener("load", () => {
+  syncAskBenTheme();
+});
 
 if (askBenToggle && askBenPanel) {
   askBenToggle.addEventListener("click", () => {
