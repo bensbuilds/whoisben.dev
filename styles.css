@@ -679,6 +679,7 @@ h2 {
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  animation: ask-ben-pulse 2.6s ease-in-out infinite;
 }
 
 .ask-ben-toggle:hover {
@@ -690,6 +691,27 @@ h2 {
 .ask-ben-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Stop the attention pulse while the chat panel is open. */
+.ask-ben-toggle[aria-expanded="true"] {
+  animation: none;
+}
+
+@keyframes ask-ben-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  50% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent),
+      0 0 20px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
 }
 
 .ask-ben-toggle svg {
@@ -1366,5 +1388,13 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .ask-ben-toggle {
+    animation: none;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent),
+      0 0 14px color-mix(in srgb, var(--accent) 35%, transparent);
   }
 }
