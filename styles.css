@@ -618,7 +618,6 @@ html[data-theme="light"] .portrait {
 .experience,
 .internships,
 .education,
-.ask-ben,
 .about-site,
 .site-footer,
 .job {
@@ -629,7 +628,6 @@ html[data-theme="light"] .portrait {
 .experience,
 .internships,
 .education,
-.ask-ben,
 .about-site {
   padding: 1.45rem 0 1.6rem;
   scroll-margin-top: 66px;
@@ -647,7 +645,6 @@ h2 {
 .experience h2::after,
 .internships h2::after,
 .education h2::after,
-.ask-ben h2::after,
 .about-site h2::after {
   content: "";
   display: block;
@@ -656,32 +653,171 @@ h2 {
   background: var(--rule-seen);
 }
 
-.ask-ben-lead {
-  max-width: 52rem;
-  margin: 0 0 1rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
+.ask-ben-widget {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
 }
 
-.ask-ben-lead a {
+.ask-ben-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.75rem;
+  border: 1px solid var(--contact-border);
+  border-radius: 999px;
+  background: var(--contact-bg);
+  color: var(--contact-color);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.ask-ben-toggle:hover {
+  color: var(--contact-hover-color);
+  border-color: var(--contact-hover-border);
+  background: var(--contact-hover-bg);
+}
+
+.ask-ben-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ask-ben-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+.ask-ben-panel {
+  width: min(calc(100vw - 1.5rem), 24.5rem);
+  height: min(70vh, 34rem);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.ask-ben-panel[hidden] {
+  display: none;
+}
+
+.ask-ben-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.7rem 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rule-seen);
+}
+
+.ask-ben-panel-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ask-ben-open-site {
+  margin-left: auto;
   color: var(--accent);
+  font-size: 0.82rem;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 2px;
 }
 
-.ask-ben-lead a:hover {
+.ask-ben-open-site:hover {
   color: var(--text);
+}
+
+.ask-ben-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.ask-ben-close:hover {
+  color: var(--text);
+  background: var(--button-hover);
+}
+
+.ask-ben-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ask-ben-close svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ask-ben-note {
+  margin: 0;
+  padding: 0.45rem 0.9rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--rule-seen);
 }
 
 .ask-ben-frame {
   display: block;
   width: 100%;
-  height: min(70vh, 36rem);
-  min-height: 28rem;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  flex: 1;
+  min-height: 0;
+  border: 0;
   background: var(--intro-bg);
+}
+
+@media (max-width: 520px) {
+  .ask-ben-widget {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .ask-ben-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ask-ben-toggle {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .ask-ben-panel {
+    width: min(calc(100vw - 1rem), 24.5rem);
+    height: min(72vh, 32rem);
+  }
 }
 
 .about-site-copy {
@@ -1120,7 +1256,7 @@ h2 {
 
 @media print {
   .skip-link,
-  .ask-ben,
+  .ask-ben-widget,
   .about-site,
   .downloads,
   .settings,

@@ -75,7 +75,6 @@
             <a href="#experience">Experience</a>
             <a href="#internships">Internships</a>
             <a href="#education">Education</a>
-            <a href="#ask-ben">Ask Ben</a>
             <a href="#under-the-hood">Under the Hood</a>
           </div>
         </nav>
@@ -585,28 +584,6 @@
         </div>
       </section>
 
-      <section class="ask-ben container" id="ask-ben">
-        <h2>Ask Ben</h2>
-        <p class="ask-ben-lead">
-          Chat with an AI stand-in grounded on my public career notes —
-          not a live conversation with me.
-          <a
-            href="https://ta-db184434d1bd4364a8a4bb7221b64281.ecs.us-east-2.on.aws"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Open full site<span class="visually-hidden"> (opens in a new tab)</span></a
-          >.
-        </p>
-        <iframe
-          class="ask-ben-frame"
-          title="TalkToBen AI chat"
-          src="https://ta-db184434d1bd4364a8a4bb7221b64281.ecs.us-east-2.on.aws/embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allow="clipboard-write"
-        ></iframe>
-      </section>
-
       <section class="about-site container" id="under-the-hood">
         <h2>Under the Hood</h2>
         <div class="about-site-copy">
@@ -639,6 +616,70 @@
         <p>Design by ChatGPT, implementation by Cursor, prompts by Ben</p>
       </div>
     </footer>
+
+    <div class="ask-ben-widget">
+      <div
+        class="ask-ben-panel"
+        id="ask-ben-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="ask-ben-title"
+        hidden
+      >
+        <div class="ask-ben-panel-head">
+          <h2 id="ask-ben-title">Ask Ben</h2>
+          <a
+            class="ask-ben-open-site"
+            href="https://ta-db184434d1bd4364a8a4bb7221b64281.ecs.us-east-2.on.aws"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Full site<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+          <button type="button" class="ask-ben-close" id="ask-ben-close" aria-label="Close chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                d="M6 6l12 12M18 6L6 18"
+              />
+            </svg>
+          </button>
+        </div>
+        <p class="ask-ben-note">
+          AI stand-in grounded on my public career notes — not a live chat with me.
+        </p>
+        <iframe
+          class="ask-ben-frame"
+          id="ask-ben-frame"
+          title="TalkToBen AI chat"
+          data-src="https://ta-db184434d1bd4364a8a4bb7221b64281.ecs.us-east-2.on.aws/embed"
+          referrerpolicy="no-referrer-when-downgrade"
+          allow="clipboard-write"
+        ></iframe>
+      </div>
+      <button
+        type="button"
+        class="ask-ben-toggle"
+        id="ask-ben-toggle"
+        aria-controls="ask-ben-panel"
+        aria-expanded="false"
+        aria-label="Ask Ben"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H11l-4 3.2V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"
+          />
+        </svg>
+        <span class="ask-ben-toggle-label">Ask Ben</span>
+      </button>
+    </div>
 
     <script src="script.js" type="module"></script>
   </body>
