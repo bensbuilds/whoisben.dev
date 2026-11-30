@@ -1,0 +1,93 @@
+name: Cleanup stale S3 objects
+
+# Deliberate, reviewed removal of published objects that are no longer in
+# website-inventory.txt. Automatic deploy never uses --delete.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type delete-stale to remove S3 keys absent from website-inventory.txt
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Require explicit confirmation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ inputs.confirm }}" != "delete-stale" ]]; then
+            echo "::error::Refusing to delete. Re-run with confirm=delete-stale."
+            exit 1
+          fi
+
+      - name: Connect to AWS
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          allowed-account-ids: "513594860898"
+
+      - name: Delete stale objects and refresh CloudFront
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -t expected < <(grep -v '^[[:space:]]*$' website-inventory.txt | sed 's#^\./##')
+          declare -A keep=()
+          for path in "${expected[@]}"; do
+            keep["$path"]=1
+          done
+
+          stale=()
+          while IFS= read -r key; do
+            [[ -z "$key" ]] && continue
+            if [[ -z "${keep[$key]+x}" ]]; then
+              stale+=("$key")
+            fi
+          done < <(aws s3api list-objects-v2 --bucket "$S3_BUCKET" --query 'Contents[].Key' --output text | tr '\t' '\n')
+
+          if ((${#stale[@]} == 0)); then
+            echo "No stale objects."
+            exit 0
+          fi
+
+          echo "Deleting ${#stale[@]} stale object(s):"
+          printf '  %s\n' "${stale[@]}"
+
+          for key in "${stale[@]}"; do
+            aws s3 rm "s3://$S3_BUCKET/$key"
+          done
+
+          invalidation_id=$(aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*" \
+            --query 'Invalidation.Id' \
+            --output text)
+
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --id "$invalidation_id"
