@@ -591,17 +591,23 @@
           <p>
             The site uses plain HTML, CSS, and JavaScript, hosted in a private
             Amazon S3 bucket behind Amazon CloudFront. AWS Certificate Manager
-            provides HTTPS, with DNS managed through Namecheap.
+            provides HTTPS, with DNS managed through Namecheap. A floating
+            Talk to Ben button embeds
+            <a href="https://talktoben.ai/embed" target="_blank" rel="noopener noreferrer">TalkToBen<span class="visually-hidden"> (opens in a new tab)</span></a>
+            and forwards this page’s color mode, plus <code>?for=</code> and
+            <code>?lang=</code> when they are set.
           </p>
           <p>
-            Source code lives in <a href="https://github.com/bensbuilds/whoisben.dev" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>, with Greptile providing automated AI
-            <a href="https://github.com/bensbuilds/whoisben.dev/pulls" target="_blank" rel="noopener noreferrer">code reviews on pull requests<span class="visually-hidden"> (opens in a new tab)</span></a>. Changes merged into <code>main</code> trigger a
-            <a href="https://github.com/bensbuilds/whoisben.dev/actions/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">GitHub Actions pipeline<span class="visually-hidden"> (opens in a new tab)</span></a> that checks required files and JavaScript
-            syntax, publishes the website to S3, refreshes CloudFront’s cache,
-            and verifies the site responds. Deployments authenticate through
-            OpenID Connect (OIDC), assuming an AWS IAM role restricted to the
-            repository and deployment branch, with permissions scoped to the
-            site’s S3 bucket and CloudFront distribution.
+            Source code lives in <a href="https://github.com/bensbuilds/whoisben.dev" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.
+            Changes merged into <code>main</code> trigger a
+            <a href="https://github.com/bensbuilds/whoisben.dev/actions/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">GitHub Actions pipeline<span class="visually-hidden"> (opens in a new tab)</span></a>
+            that checks the published-file inventory, JavaScript syntax, and the
+            TalkToBen URL tests, then publishes the website to S3, refreshes
+            CloudFront’s cache, and verifies the site responds. Pushes that only
+            change Markdown or Cursor config skip that deploy. Deployments
+            authenticate through OpenID Connect (OIDC), assuming an AWS IAM role
+            restricted to the repository and deployment branch, with permissions
+            scoped to the site’s S3 bucket and CloudFront distribution.
           </p>
         </div>
       </section>
