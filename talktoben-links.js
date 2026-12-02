@@ -17,16 +17,23 @@ export const TALKTOBEN_ORIGINS = Object.freeze({
 });
 
 /**
+ * Read one query parameter, trimmed and lowercased. A missing parameter is "".
+ * @param {string} search
+ * @param {string} name
+ * @returns {string}
+ */
+function queryParam(search, name) {
+  return (new URLSearchParams(search).get(name) ?? "").trim().toLowerCase();
+}
+
+/**
  * Audience slug from a query string — same rules as talktoben.ai
  * (lowercase `[a-z][a-z0-9-]*`, max 64).
  * @param {string} search
  * @returns {string}
  */
 export function talktobenAudienceId(search) {
-  const raw = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search)
-    .get("for")
-    ?.trim()
-    .toLowerCase() ?? "";
+  const raw = queryParam(search, "for");
   if (!raw || raw.length > 64 || !/^[a-z][a-z0-9-]*$/.test(raw)) {
     return "";
   }
@@ -39,10 +46,7 @@ export function talktobenAudienceId(search) {
  * @returns {TalktobenLang}
  */
 export function talktobenLang(search) {
-  const raw = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search)
-    .get("lang")
-    ?.trim()
-    .toLowerCase() ?? "";
+  const raw = queryParam(search, "lang");
   if (Object.hasOwn(TALKTOBEN_ORIGINS, raw)) {
     return /** @type {TalktobenLang} */ (raw);
   }
@@ -77,6 +81,7 @@ export function talktobenUrl({ pathname = "/", search = "", theme }) {
   if (audience) {
     url.searchParams.set("for", audience);
   }
+  // Go is the default host, so lang is only needed for the Python twin.
   if (lang !== "go") {
     url.searchParams.set("lang", lang);
   }

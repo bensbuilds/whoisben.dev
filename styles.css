@@ -113,9 +113,6 @@ ul,
 figure,
 address {
   margin: 0;
-}
-
-address {
   display: contents;
   font-style: normal;
 }
@@ -554,8 +551,7 @@ html[data-theme="light"] .portrait {
 .internships,
 .education,
 .about-site,
-.site-footer,
-.job {
+.site-footer {
   position: relative;
 }
 
@@ -874,6 +870,7 @@ h2 {
 }
 
 .job {
+  position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 0.85rem;
@@ -911,8 +908,7 @@ h2 {
   border-color: transparent;
 }
 
-.job-head,
-.tracks li {
+.job-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -940,8 +936,7 @@ h2 {
   font-weight: 700;
 }
 
-.job-title,
-.job-meta {
+.job-title {
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -967,6 +962,10 @@ h2 {
 
 .tracks li {
   position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 1.5rem;
   padding: 0.22rem 0 0.22rem 0.85rem;
   color: var(--soft);
   font-size: 0.95rem;
