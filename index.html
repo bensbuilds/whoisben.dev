@@ -29,6 +29,8 @@
     <meta name="twitter:image" content="https://whoisben.dev/images/portraits/portrait.jpg" />
     <meta name="theme-color" content="#1a1e23" />
     <script>
+      // Runs before first paint so a light-theme visitor never sees a dark flash.
+      // The theme-color values here must match script.js.
       try {
         if (localStorage.getItem("whoisben-theme") === "light") {
           document.documentElement.dataset.theme = "light";

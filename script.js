@@ -7,6 +7,10 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const navToggle = document.querySelector("#nav-toggle");
 const navPanel = document.querySelector("#section-nav-panel");
 const navQuery = window.matchMedia("(max-width: 760px)");
+const askBenToggle = document.querySelector("#ask-ben-toggle");
+const askBenPanel = document.querySelector("#ask-ben-panel");
+const askBenClose = document.querySelector("#ask-ben-close");
+const askBenFrame = document.querySelector("#ask-ben-frame");
 
 function currentWhoisbenTheme() {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -32,6 +36,7 @@ function applyTheme(theme) {
   } catch {
     /* private mode / storage blocked */
   }
+  // The TalkToBen links carry the theme, so refresh them too.
   syncAskBenLinks();
 }
 
@@ -71,6 +76,7 @@ if (themeToggle) {
 
 if (navToggle && navPanel) {
   navToggle.addEventListener("click", (event) => {
+    // Stop here so the document click handler below doesn't close the menu this click opened.
     event.stopPropagation();
     const open = navToggle.getAttribute("aria-expanded") !== "true";
     setNavOpen(open);
@@ -106,22 +112,16 @@ if (navToggle && navPanel) {
   });
 }
 
-const askBenToggle = document.querySelector("#ask-ben-toggle");
-const askBenPanel = document.querySelector("#ask-ben-panel");
-const askBenClose = document.querySelector("#ask-ben-close");
-const askBenFrame = document.querySelector("#ask-ben-frame");
-
 /** Push the current whoisben theme into an already-loaded TalkToBen iframe. */
 function syncAskBenTheme() {
-  const frame = document.querySelector("#ask-ben-frame");
-  if (!frame?.contentWindow || !frame.getAttribute("src")) return;
+  if (!askBenFrame?.contentWindow || !askBenFrame.getAttribute("src")) return;
   let origin = "*";
   try {
-    origin = new URL(frame.src, window.location.href).origin;
+    origin = new URL(askBenFrame.src, window.location.href).origin;
   } catch {
     /* malformed iframe src — fall back to wildcard target */
   }
-  frame.contentWindow.postMessage(
+  askBenFrame.contentWindow.postMessage(
     { type: "talktoben:set-theme", theme: currentWhoisbenTheme() },
     origin
   );
@@ -171,6 +171,7 @@ const sectionRules = document.querySelectorAll(
   ".skills h2, .experience h2, .internships h2, .education h2, .about-site h2"
 );
 
+// Snap section rules to whole device pixels so each renders as one crisp line.
 function alignSectionRules() {
   const dpr = window.devicePixelRatio || 1;
   const size = 1 / dpr;
@@ -203,6 +204,7 @@ if (document.fonts) {
 
 const portrait = document.querySelector(".portrait img");
 if (portrait) {
+  // Remove a portrait that fails to load so no broken-image icon shows.
   const dropPortrait = () => portrait.remove();
   portrait.addEventListener("error", dropPortrait);
   if (portrait.complete && portrait.naturalWidth === 0) dropPortrait();
