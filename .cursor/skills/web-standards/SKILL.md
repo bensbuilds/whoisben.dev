@@ -3,7 +3,8 @@ name: web-standards
 description: >-
   Keeps whoisben.dev HTML, CSS, and JavaScript aligned with current practice
   and the site's existing design. Use when editing index.html, styles.css,
-  script.js, or any page markup, style, or client script.
+  script.js, the README, the Under the Hood section, or any page markup,
+  style, or client script.
 ---
 
 # Page conventions
@@ -32,6 +33,13 @@ This is a static résumé page. Change only what was asked, and keep the visible
 - Light dividers use `#d3dae0`. Dark hairlines use `#262b31` (`--rule-seen`). The header background stays opaque `var(--bg)`.
 - Under 760px the header is `position: static`, navigation is the menu button, and the action links are one full-width stack. Dark-mode downloads in that layout use the contact-chip colors.
 - Print stays a light document and hides the menu, theme toggle, and downloads.
+
+## Docs
+
+Update these in the same change when the facts they state change. Follow `portfolio-docs` for the cross-repo map.
+
+- `README.md` lists `talktoben-links.js`, its test, `website-inventory.txt`, and both workflows. Deploy checks the inventory, parses both scripts, and runs the URL tests at full coverage. Markdown and `.cursor/` pushes skip the deploy. The upload does not use `--delete`. Stale objects go through **Cleanup stale S3 objects** (`delete-stale`, compared to `website-inventory.txt`).
+- `index.html` `#under-the-hood` matches that pipeline and the TalkToBen embed: theme, `?for=`, and `?lang=` are forwarded. Name a review tool only when it is actually reviewing pull requests.
 
 ## Do not add back
 
