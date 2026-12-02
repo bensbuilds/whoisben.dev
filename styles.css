@@ -113,6 +113,10 @@ ul,
 figure,
 address {
   margin: 0;
+}
+
+/* Contact chips sit at the bottom of the intro. Only address leaves the box tree. */
+address {
   display: contents;
   font-style: normal;
 }
