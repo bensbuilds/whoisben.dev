@@ -41,12 +41,7 @@ Current description: `Résumé site for Benjamin Gregg, senior software engineer
 
 Title: the same sentence style as a commit message, without a trailing period.
 
-Body:
+Body: start from `.github/pull_request_template.md`, which GitHub fills in on new pull requests. Keep its `## Summary` and `## Test plan` headings. Add `## Notes` only for merge order, dependencies, or anything intentionally left out.
 
-```markdown
-## Summary
-- What changed and why
-
-## Test plan
-- [ ] How to verify the change
-```
+- Tick a test box only after running that check. Leave it unchecked otherwise, and say why in the item if it cannot be run.
+- If the change touches a workflow that deploys on merge, say so in Notes.
