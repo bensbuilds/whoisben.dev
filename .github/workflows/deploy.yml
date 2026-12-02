@@ -3,6 +3,10 @@ name: Deploy website
 on:
   push:
     branches: [main]
+    # Docs and Cursor config never ship to S3, so pushes that only touch them skip the deploy.
+    paths-ignore:
+      - "**/*.md"
+      - ".cursor/**"
   workflow_dispatch:
 
 permissions:
