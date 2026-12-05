@@ -3,18 +3,11 @@
  * Kept free of DOM so Node can unit-test them without a browser.
  */
 
-/** @typedef {"go" | "python"} TalktobenLang */
+/** @typedef {"go" | "python"} TalktobenBackend */
 /** @typedef {"light" | "dark"} WhoisbenTheme */
 
-/**
- * TalkToBen origins keyed by API language (`?lang=`).
- * Add a key when a new twin ships.
- * @type {Readonly<Record<TalktobenLang, string>>}
- */
-export const TALKTOBEN_ORIGINS = Object.freeze({
-  go: "https://talktoben.ai",
-  python: "https://python.talktoben.ai",
-});
+/** TalkToBen site. `?backend=python` selects the Python API on this same origin. */
+export const TALKTOBEN_ORIGIN = "https://talktoben.ai";
 
 /**
  * Read one query parameter, trimmed and lowercased. A missing parameter is "".
@@ -41,32 +34,19 @@ export function talktobenAudienceId(search) {
 }
 
 /**
- * API language from `?lang=` (`go` | `python`). Unknown values fall back to Go.
+ * API backend from `?backend=` (`go` | `python`). `?lang=` is the older name.
+ * Unknown values fall back to Go. `backend` wins when both are present.
  * @param {string} search
- * @returns {TalktobenLang}
+ * @returns {TalktobenBackend}
  */
-export function talktobenLang(search) {
-  const raw = queryParam(search, "lang");
-  if (Object.hasOwn(TALKTOBEN_ORIGINS, raw)) {
-    return /** @type {TalktobenLang} */ (raw);
-  }
-  return "go";
+export function talktobenBackend(search) {
+  const backend = queryParam(search, "backend");
+  const raw = backend || queryParam(search, "lang");
+  return raw === "python" ? "python" : "go";
 }
 
 /**
- * Production origin for a TalkToBen language twin.
- * Unknown keys fall back to Go.
- * @param {string} lang
- * @returns {string}
- */
-export function talktobenOrigin(lang) {
-  return Object.hasOwn(TALKTOBEN_ORIGINS, lang)
-    ? TALKTOBEN_ORIGINS[/** @type {TalktobenLang} */ (lang)]
-    : TALKTOBEN_ORIGINS.go;
-}
-
-/**
- * Build an embed / full-site TalkToBen URL carrying `for`, `lang`, and `theme`.
+ * Build an embed / full-site TalkToBen URL carrying `for`, `backend`, and `theme`.
  * @param {{
  *   pathname?: string,
  *   search?: string,
@@ -75,15 +55,14 @@ export function talktobenOrigin(lang) {
  * @returns {string}
  */
 export function talktobenUrl({ pathname = "/", search = "", theme }) {
-  const lang = talktobenLang(search);
-  const url = new URL(pathname, talktobenOrigin(lang));
+  const backend = talktobenBackend(search);
+  const url = new URL(pathname, TALKTOBEN_ORIGIN);
   const audience = talktobenAudienceId(search);
   if (audience) {
     url.searchParams.set("for", audience);
   }
-  // Go is the default host, so lang is only needed for the Python twin.
-  if (lang !== "go") {
-    url.searchParams.set("lang", lang);
+  if (backend === "python") {
+    url.searchParams.set("backend", "python");
   }
   url.searchParams.set("theme", theme);
   return url.toString();

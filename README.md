@@ -15,7 +15,7 @@ Serve the repository root with any static file server, then open its local URL i
 | `index.html` | Page structure and résumé content |
 | `styles.css` | Layout and both themes |
 | `script.js` | Theme, section navigation, section rules, and the TalkToBen widget |
-| `talktoben-links.js` | TalkToBen URL helpers (`?for=`, `?lang=`, and theme) |
+| `talktoben-links.js` | TalkToBen URL helpers (`?for=`, `?backend=`, and theme) |
 | `talktoben-links.test.js` | Node tests for those helpers. Not published to S3 |
 | `website-inventory.txt` | Paths the deploy publishes and the stale-object cleanup compares |
 | `favicon.png` | Browser tab icon |
