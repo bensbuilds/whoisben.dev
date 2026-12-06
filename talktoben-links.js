@@ -39,15 +39,13 @@ export function talktobenAudienceId(search) {
 }
 
 /**
- * API backend from `?backend=` (`go` | `python`). `?lang=` is the older name.
- * Unknown values fall back to Go. `backend` wins when both are present.
+ * API backend from `?backend=` (`go` | `python`).
+ * Unknown values fall back to Go.
  * @param {string} search
  * @returns {TalktobenBackend}
  */
 export function talktobenBackend(search) {
-  const backend = queryParam(search, "backend");
-  const raw = backend || queryParam(search, "lang");
-  return raw === "python" ? "python" : "go";
+  return queryParam(search, "backend") === "python" ? "python" : "go";
 }
 
 /**

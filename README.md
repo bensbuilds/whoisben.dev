@@ -2,7 +2,7 @@
 
 My résumé/portfolio site.
 
-The site is static: one HTML page, one stylesheet, and two scripts. `script.js` handles the theme, section navigation, and the TalkToBen widget. `talktoben-links.js` builds the TalkToBen URLs from `?for=`, `?backend=` (`?lang=` is the older name), `?frontend=`, and the page theme. `?frontend=next` is https://talktoben.ai, which is also the default. Any other name stays there too. `?frontend=http://localhost:<port>` or `http://127.0.0.1:<port>` embeds a frontend running on your computer. Dark is the default theme. Light mode is stored in the browser under `whoisben-theme`.
+The site is static: one HTML page, one stylesheet, and two scripts. `script.js` handles the theme, section navigation, and the TalkToBen widget. `talktoben-links.js` builds the TalkToBen URLs from `?for=`, `?backend=`, `?frontend=`, and the page theme. `?frontend=next` is https://talktoben.ai, which is also the default. Any other name stays there too. `?frontend=http://localhost:<port>` or `http://127.0.0.1:<port>` embeds a frontend running on your computer. Dark is the default theme. Light mode is stored in the browser under `whoisben-theme`.
 
 ## View it locally
 

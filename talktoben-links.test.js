@@ -19,11 +19,9 @@ describe("talktobenAudienceId", () => {
 });
 
 describe("talktobenBackend", () => {
-  it("reads backend, then the older lang name, and defaults to go", () => {
+  it("reads backend and defaults to go", () => {
     assert.equal(talktobenBackend("?backend=python"), "python");
-    assert.equal(talktobenBackend("?lang=python"), "python");
     assert.equal(talktobenBackend("backend=go"), "go");
-    assert.equal(talktobenBackend("?backend=go&lang=python"), "go");
     assert.equal(talktobenBackend("?backend=rust"), "go");
     assert.equal(talktobenBackend(""), "go");
   });
@@ -75,7 +73,7 @@ describe("talktobenUrl", () => {
 
   it("stays on talktoben.ai and forwards backend", () => {
     assert.equal(
-      talktobenUrl({ pathname: "/", search: "?lang=python", theme: "dark" }),
+      talktobenUrl({ pathname: "/", search: "?backend=python", theme: "dark" }),
       `${TALKTOBEN_ORIGIN}/?backend=python&theme=dark`,
     );
   });
@@ -106,7 +104,7 @@ describe("talktobenUrl", () => {
     assert.equal(
       talktobenUrl({
         pathname: "/",
-        search: "?frontend=https://evil.example&lang=python",
+        search: "?frontend=https://evil.example&backend=python",
         theme: "dark",
       }),
       `${TALKTOBEN_ORIGIN}/?backend=python&theme=dark`,

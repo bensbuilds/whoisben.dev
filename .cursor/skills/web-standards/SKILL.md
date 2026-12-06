@@ -28,7 +28,7 @@ This is a static résumé page. Change only what was asked, and keep the visible
 - Published site paths are listed in `website-inventory.txt` (deploy verifies them; stale S3 cleanup uses the same list).
 - Light mode is `html[data-theme="light"]`. Dark mode is the absence of that attribute. The head script reads `whoisben-theme` before paint.
 - Theme control is a single sun/moon toggle (`#theme-toggle`): sun in dark mode, moon in light mode (same pattern as talktoben.ai).
-- `?backend=go|python` selects which TalkToBen API the Ask Ben embed / Open full site use (default Go). `?lang=` is the older name. `?frontend=next` (the default) embeds `https://talktoben.ai`. `?frontend=http://localhost:<port>` or `http://127.0.0.1:<port>` embeds that local app. Unknown names stay on Next.js. Forward `theme` and `for`. Do not put `frontend` on the iframe query.
+- `?backend=go|python` selects which TalkToBen API the Ask Ben embed / Open full site use (default Go). `?frontend=next` (the default) embeds `https://talktoben.ai`. `?frontend=http://localhost:<port>` or `http://127.0.0.1:<port>` embeds that local app. Unknown names stay on Next.js. Forward `theme` and `for`. Do not put `frontend` on the iframe query.
 - Keep `:focus-visible` outlines and the reduced-motion override for smooth scrolling.
 - Light dividers use `#d3dae0`. Dark hairlines use `#262b31` (`--rule-seen`). The header background stays opaque `var(--bg)`.
 - Under 760px the header is `position: static`, navigation is the menu button, and the action links are one full-width stack. Dark-mode downloads in that layout use the contact-chip colors.
