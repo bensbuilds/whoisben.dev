@@ -9,9 +9,13 @@
 /** Default TalkToBen site. `?backend=python` selects the Python API on that origin. */
 export const TALKTOBEN_ORIGIN = "https://talktoben.ai";
 
+/** Angular TalkToBen client (`talktoben-ui-angular`). */
+export const TALKTOBEN_ANGULAR_ORIGIN = "https://angular.talktoben.ai";
+
 /** Public TalkToBen frontends. An unknown `?frontend=` name falls back to Next.js. */
 const TALKTOBEN_FRONTENDS = {
   next: TALKTOBEN_ORIGIN,
+  angular: TALKTOBEN_ANGULAR_ORIGIN,
 };
 
 /**
@@ -77,6 +81,7 @@ function loopbackOrigin(value) {
 /**
  * Origin for the embed and the full-site link.
  * `?frontend=next` (and a missing or unknown name) is https://talktoben.ai.
+ * `?frontend=angular` is https://angular.talktoben.ai.
  * `?frontend=http://localhost:<port>` or `http://127.0.0.1:<port>` loads that local app.
  * @param {string} search
  * @returns {string}

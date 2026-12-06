@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  TALKTOBEN_ANGULAR_ORIGIN,
   TALKTOBEN_ORIGIN,
   talktobenAudienceId,
   talktobenBackend,
@@ -32,7 +33,12 @@ describe("talktobenOrigin", () => {
     assert.equal(talktobenOrigin(""), TALKTOBEN_ORIGIN);
     assert.equal(talktobenOrigin("?frontend=next"), TALKTOBEN_ORIGIN);
     assert.equal(talktobenOrigin("?frontend=NEXT"), TALKTOBEN_ORIGIN);
-    assert.equal(talktobenOrigin("?frontend=angular"), TALKTOBEN_ORIGIN);
+    assert.equal(talktobenOrigin("?frontend=svelte"), TALKTOBEN_ORIGIN);
+  });
+
+  it("uses the Angular client for frontend=angular", () => {
+    assert.equal(talktobenOrigin("?frontend=angular"), TALKTOBEN_ANGULAR_ORIGIN);
+    assert.equal(talktobenOrigin("?frontend=ANGULAR"), TALKTOBEN_ANGULAR_ORIGIN);
   });
 
   it("accepts a localhost or 127.0.0.1 origin with a port", () => {
@@ -97,6 +103,17 @@ describe("talktobenUrl", () => {
         theme: "light",
       }),
       "http://127.0.0.1:4200/embed?for=seesaw&backend=python&theme=light",
+    );
+  });
+
+  it("embeds the Angular client and leaves frontend off the iframe query", () => {
+    assert.equal(
+      talktobenUrl({
+        pathname: "/",
+        search: "?frontend=angular&for=affirm-pba-growth",
+        theme: "dark",
+      }),
+      `${TALKTOBEN_ANGULAR_ORIGIN}/?for=affirm-pba-growth&theme=dark`,
     );
   });
 
