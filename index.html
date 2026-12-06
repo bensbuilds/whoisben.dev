@@ -30,11 +30,17 @@
     <meta name="theme-color" content="#1a1e23" />
     <script>
       // Runs before first paint so a light-theme visitor never sees a dark flash.
-      // The theme-color values here must match script.js.
+      // Prefer ?theme= from TalkToBen handoff, else whoisben-theme. Values must match script.js.
       try {
-        if (localStorage.getItem("whoisben-theme") === "light") {
+        var q = new URLSearchParams(location.search).get("theme");
+        var light =
+          q === "light" || (q !== "dark" && localStorage.getItem("whoisben-theme") === "light");
+        if (light) {
           document.documentElement.dataset.theme = "light";
           document.querySelector('meta[name="theme-color"]').setAttribute("content", "#eef1f4");
+        }
+        if (q === "light" || q === "dark") {
+          localStorage.setItem("whoisben-theme", q);
         }
       } catch {}
     </script>
@@ -595,9 +601,11 @@
             Talk to Ben button embeds
             <a href="https://talktoben.ai/embed" target="_blank" rel="noopener noreferrer">TalkToBen<span class="visually-hidden"> (opens in a new tab)</span></a>
             and uses the same color mode as this page. The page address can
+            set the theme with <code>?theme=light</code> or <code>?theme=dark</code>,
             pass an audience with <code>?for=</code>, choose the Go or Python
             API with <code>?backend=</code>, and choose which TalkToBen frontend to show with
-            <code>?frontend=</code>. <code>?frontend=next</code> is the default
+            <code>?frontend=</code>. TalkToBen’s whoisben.dev link carries those
+            values over from the chat. <code>?frontend=next</code> is the default
             and shows https://talktoben.ai. <code>?frontend=angular</code> shows
             https://angular.talktoben.ai. Any other frontend name stays on
             Next.js. A
