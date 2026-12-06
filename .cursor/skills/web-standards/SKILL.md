@@ -28,7 +28,7 @@ This is a static résumé page. Change only what was asked, and keep the visible
 - Published site paths are listed in `website-inventory.txt` (deploy verifies them; stale S3 cleanup uses the same list).
 - Light mode is `html[data-theme="light"]`. Dark mode is the absence of that attribute. The head script reads `whoisben-theme` before paint.
 - Theme control is a single sun/moon toggle (`#theme-toggle`): sun in dark mode, moon in light mode (same pattern as talktoben.ai).
-- `?lang=go|python` selects which TalkToBen twin the Ask Ben embed / Open full site use (default Go). Forward `theme` and `for` as today.
+- `?backend=go|python` selects which TalkToBen API the Ask Ben embed / Open full site use (default Go). `?lang=` is the older name. Forward `theme` and `for` as today. The embed stays on `https://talktoben.ai`.
 - Keep `:focus-visible` outlines and the reduced-motion override for smooth scrolling.
 - Light dividers use `#d3dae0`. Dark hairlines use `#262b31` (`--rule-seen`). The header background stays opaque `var(--bg)`.
 - Under 760px the header is `position: static`, navigation is the menu button, and the action links are one full-width stack. Dark-mode downloads in that layout use the contact-chip colors.
@@ -39,7 +39,7 @@ This is a static résumé page. Change only what was asked, and keep the visible
 Update these in the same change when the facts they state change. Follow `portfolio-docs` for the cross-repo map.
 
 - `README.md` lists `talktoben-links.js`, its test, `website-inventory.txt`, and both workflows. Deploy checks the inventory, parses both scripts, and runs the URL tests at full coverage. Markdown and `.cursor/` pushes skip the deploy. The upload does not use `--delete`. Stale objects go through **Cleanup stale S3 objects** (`delete-stale`, compared to `website-inventory.txt`).
-- `index.html` `#under-the-hood` matches that pipeline and the TalkToBen embed: theme, `?for=`, and `?lang=` are forwarded. Name a review tool only when it is actually reviewing pull requests.
+- `index.html` `#under-the-hood` matches that pipeline and the TalkToBen embed: theme, `?for=`, and `?backend=` are forwarded. Name a review tool only when it is actually reviewing pull requests.
 
 ## Do not add back
 

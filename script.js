@@ -40,7 +40,7 @@ function applyTheme(theme) {
   syncAskBenLinks();
 }
 
-/** Keep TalkToBen embed URL + Open full site in sync with theme / ?for= / ?lang=. */
+/** Keep TalkToBen embed URL + Open full site in sync with theme / ?for= / ?backend=. */
 function syncAskBenLinks() {
   const openSite = document.querySelector(".ask-ben-open-site");
   if (openSite) {
