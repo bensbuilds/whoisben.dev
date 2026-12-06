@@ -798,6 +798,7 @@ h2 {
   border: 1px solid var(--rule);
   border-radius: 5px;
   padding: 0.05rem 0.3rem;
+  white-space: nowrap;
 }
 
 .skill-grid {

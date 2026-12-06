@@ -594,8 +594,16 @@
             provides HTTPS, with DNS managed through Namecheap. A floating
             Talk to Ben button embeds
             <a href="https://talktoben.ai/embed" target="_blank" rel="noopener noreferrer">TalkToBen<span class="visually-hidden"> (opens in a new tab)</span></a>
-            and forwards this page’s color mode, plus <code>?for=</code> and
-            <code>?backend=</code> when they are set.
+            and uses the same color mode as this page. The page address can
+            pass an audience with <code>?for=</code>, choose the Go or Python
+            API with <code>?backend=</code> (<code>?lang=</code> is the older
+            name), and choose which TalkToBen frontend to show with
+            <code>?frontend=</code>. <code>?frontend=next</code> is the default
+            and shows https://talktoben.ai. Any other frontend name shows that
+            site too. A
+            <code>?frontend=</code> value of <code>http://localhost</code> or
+            <code>http://127.0.0.1</code> with a port shows a frontend running
+            on your computer.
           </p>
           <p>
             Source code lives in <a href="https://github.com/bensbuilds/whoisben.dev" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.

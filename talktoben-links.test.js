@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { TALKTOBEN_ORIGIN, talktobenAudienceId, talktobenBackend, talktobenUrl } from "./talktoben-links.js";
+import {
+  TALKTOBEN_ORIGIN,
+  talktobenAudienceId,
+  talktobenBackend,
+  talktobenOrigin,
+  talktobenUrl,
+} from "./talktoben-links.js";
 
 describe("talktobenAudienceId", () => {
   it("accepts valid slugs and rejects invalid ones", () => {
@@ -20,6 +26,42 @@ describe("talktobenBackend", () => {
     assert.equal(talktobenBackend("?backend=go&lang=python"), "go");
     assert.equal(talktobenBackend("?backend=rust"), "go");
     assert.equal(talktobenBackend(""), "go");
+  });
+});
+
+describe("talktobenOrigin", () => {
+  it("uses Next.js for a missing, explicit, or unknown frontend", () => {
+    assert.equal(talktobenOrigin(""), TALKTOBEN_ORIGIN);
+    assert.equal(talktobenOrigin("?frontend=next"), TALKTOBEN_ORIGIN);
+    assert.equal(talktobenOrigin("?frontend=NEXT"), TALKTOBEN_ORIGIN);
+    assert.equal(talktobenOrigin("?frontend=angular"), TALKTOBEN_ORIGIN);
+  });
+
+  it("accepts a localhost or 127.0.0.1 origin with a port", () => {
+    assert.equal(talktobenOrigin("?frontend=http://localhost:4200"), "http://localhost:4200");
+    assert.equal(talktobenOrigin("?frontend=http://127.0.0.1:4200"), "http://127.0.0.1:4200");
+    assert.equal(talktobenOrigin("?frontend=HTTP://LocalHost:4200"), "http://localhost:4200");
+    assert.equal(talktobenOrigin("?frontend=http://127.0.0.1:1"), "http://127.0.0.1:1");
+    assert.equal(talktobenOrigin("?frontend=http://127.0.0.1:65535"), "http://127.0.0.1:65535");
+  });
+
+  it("rejects origins that are not a bare loopback address", () => {
+    const rejected = [
+      "?frontend=https://127.0.0.1:4200",
+      "?frontend=http://localhost",
+      "?frontend=http://localhost.evil.com:4200",
+      "?frontend=http://127.0.0.1:4200@evil.com",
+      "?frontend=http://user:secret@127.0.0.1:4200",
+      "?frontend=http://:secret@127.0.0.1:4200",
+      "?frontend=http://127.0.0.1:4200/embed",
+      `?frontend=${encodeURIComponent("http://127.0.0.1:4200?x=1")}`,
+      `?frontend=${encodeURIComponent("http://127.0.0.1:4200#x")}`,
+      "?frontend=not a url",
+      "?frontend=http://127.0.0.1:65536",
+    ];
+    for (const search of rejected) {
+      assert.equal(talktobenOrigin(search), TALKTOBEN_ORIGIN, search);
+    }
   });
 });
 
@@ -46,6 +88,28 @@ describe("talktobenUrl", () => {
         theme: "light",
       }),
       `${TALKTOBEN_ORIGIN}/embed?for=seesaw&backend=python&theme=light`,
+    );
+  });
+
+  it("embeds a local frontend and leaves frontend off the iframe query", () => {
+    assert.equal(
+      talktobenUrl({
+        pathname: "/embed",
+        search: "?frontend=http://127.0.0.1:4200&for=seesaw&backend=python",
+        theme: "light",
+      }),
+      "http://127.0.0.1:4200/embed?for=seesaw&backend=python&theme=light",
+    );
+  });
+
+  it("keeps an unknown frontend on Next.js", () => {
+    assert.equal(
+      talktobenUrl({
+        pathname: "/",
+        search: "?frontend=https://evil.example&lang=python",
+        theme: "dark",
+      }),
+      `${TALKTOBEN_ORIGIN}/?backend=python&theme=dark`,
     );
   });
 });
