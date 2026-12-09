@@ -39,7 +39,7 @@ This is a static résumé page. Change only what was asked, and keep the visible
 Update these in the same change when the facts they state change. Follow `portfolio-docs` for the cross-repo map.
 
 - `README.md` lists `talktoben-links.js`, its test, `website-inventory.txt`, and both workflows. Deploy checks the inventory, parses both scripts, and runs the URL tests at full coverage. Markdown and `.cursor/` pushes skip the deploy. The upload does not use `--delete`. Stale objects go through **Cleanup stale S3 objects** (`delete-stale`, compared to `website-inventory.txt`).
-- `index.html` `#under-the-hood` matches that pipeline and the TalkToBen embed: theme, `?for=`, `?backend=`, and `?frontend=` are described. Name a review tool only when it is actually reviewing pull requests.
+- `index.html` `#under-the-hood` matches that pipeline. The TalkToBen sentence says the floating button embeds TalkToBen and uses this page’s color mode. `?theme=`, `?for=`, `?backend=`, and `?frontend=` stay in the README, not on the résumé page. Name a review tool only when it is actually reviewing pull requests.
 
 ## Do not add back
 
