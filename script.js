@@ -168,7 +168,7 @@ if (askBenToggle && askBenPanel) {
 }
 
 const sectionRules = document.querySelectorAll(
-  ".skills h2, .experience h2, .internships h2, .education h2, .about-site h2"
+  ".skills h2, .experience h2, .projects h2, .internships h2, .education h2, .about-site h2"
 );
 
 // Snap section rules to whole device pixels so each renders as one crisp line.
