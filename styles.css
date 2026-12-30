@@ -553,7 +553,6 @@ html[data-theme="light"] .portrait {
 .skills,
 .experience,
 .projects,
-.internships,
 .education,
 .about-site,
 .site-footer {
@@ -563,7 +562,6 @@ html[data-theme="light"] .portrait {
 .skills,
 .experience,
 .projects,
-.internships,
 .education,
 .about-site {
   padding: 1.45rem 0 1.6rem;
@@ -581,7 +579,6 @@ h2 {
 .skills h2::after,
 .experience h2::after,
 .projects h2::after,
-.internships h2::after,
 .education h2::after,
 .about-site h2::after {
   content: "";
@@ -1306,7 +1303,6 @@ h2 {
   .skills h2::after,
   .experience h2::after,
   .projects h2::after,
-  .internships h2::after,
   .education h2::after {
     height: 1px;
     margin-top: 6px;
