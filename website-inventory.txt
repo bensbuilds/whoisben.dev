@@ -5,6 +5,7 @@ talktoben-links.js
 favicon.png
 images/portraits/portrait.jpg
 images/logos/earnin.svg
+images/logos/talktoben.svg
 images/logos/ge.svg
 images/logos/honda.svg
 images/logos/marathon.svg

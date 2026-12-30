@@ -81,6 +81,7 @@
             <a href="#top">Overview</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
             <a href="#internships">Internships</a>
             <a href="#education">Education</a>
             <a href="#under-the-hood">Under the Hood</a>
@@ -309,13 +310,13 @@
               <h3>Languages &amp; Frameworks</h3>
               <ul class="skill-chips">
                 <li>C#</li>
-                <li>.NET / .NET Core</li>
-                <li>.NET Framework</li>
-                <li>ASP.NET MVC</li>
                 <li>SQL</li>
                 <li>Python</li>
+                <li>Go</li>
+                <li>TypeScript</li>
                 <li>JavaScript</li>
-                <li>AngularJS</li>
+                <li>.NET / .NET Framework</li>
+                <li>FastAPI</li>
               </ul>
             </div>
           </article>
@@ -335,11 +336,12 @@
             <div>
               <h3>Cloud &amp; Infrastructure</h3>
               <ul class="skill-chips">
-                <li>AWS (EC2, S3, RDS, Aurora, SNS, SQS, Kinesis)</li>
+                <li>AWS (EC2, ECS, S3, RDS/Aurora, SQS, SNS, Kinesis)</li>
                 <li>Kubernetes</li>
+                <li>Docker</li>
                 <li>Terraform</li>
                 <li>Kafka</li>
-                <li>Cloudflare</li>
+                <li>Cloudflare Workers</li>
               </ul>
             </div>
           </article>
@@ -397,10 +399,11 @@
               </svg>
             </span>
             <div>
-              <h3>Tools</h3>
+              <h3>Tools &amp; AI</h3>
               <ul class="skill-chips">
-                <li>Cursor</li>
-                <li>GitHub</li>
+                <li>Grok Build (formerly Cursor)</li>
+                <li>GitHub Actions</li>
+                <li>OpenAI API</li>
                 <li>Argo CD</li>
                 <li>Datadog</li>
                 <li>incident.io</li>
@@ -447,10 +450,8 @@
                       <strong>billions of transactions</strong>.
                     </li>
                     <li>
-                      Implemented and maintained Plaid, MX, Quovo, Akoya,
-                      Capital One, and Wells Fargo integrations, working
-                      directly with provider teams on launches, new features,
-                      and troubleshooting.
+                      Built and maintained Plaid, MX, Quovo, Akoya, Capital
+                      One, and Wells Fargo integrations with provider teams.
                     </li>
                     <li>
                       Delivered <strong>$3M</strong> in annual savings by implementing
@@ -475,21 +476,19 @@
                       issues.
                     </li>
                     <li>
-                      Served as the bank data platform’s primary technical
-                      owner, co-leading projects and resolving complex
-                      production issues; interviewed, onboarded, and mentored
-                      engineers on integrations, architecture, and operations.
+                      Owned the bank data platform, led projects, resolved
+                      incidents, and interviewed, onboarded, and mentored
+                      engineers.
                     </li>
                     <li>
-                      Transferred platform development and production ownership
-                      to the Bangkok engineering team through knowledge
-                      transfer, remaining an escalation contact after the
-                      handoff.
+                      Transferred bank data platform development and production
+                      ownership to the Bangkok team; remained an escalation
+                      contact.
                     </li>
                   </ul>
                 </div>
                 <div>
-                  <h4>Platform Engineering &amp; Efficiency</h4>
+                  <h4>Backend Engineering &amp; Efficiency</h4>
                   <ul>
                     <li>
                       Used AI-assisted analysis to identify noisy and oversized
@@ -513,9 +512,9 @@
                       shift API traffic during rollout.
                     </li>
                     <li>
-                      Replaced SQS delivery flows with SNS and Kafka to support
-                      multiple downstream consumers, using Optimizely-controlled
-                      rollouts to validate behavior during migration.
+                      Replaced SQS flows with SNS and Kafka for multiple
+                      downstream consumers, validating behavior with
+                      Optimizely-controlled rollouts.
                     </li>
                     <li>
                       Migrated database-intensive scheduled jobs to Python on
@@ -525,6 +524,47 @@
                     </li>
                   </ul>
                 </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects container" id="projects">
+        <h2>Projects</h2>
+        <div class="jobs">
+          <article class="job">
+            <img class="job-logo" src="images/logos/talktoben.svg" alt="" width="40" height="40" decoding="async" loading="lazy" />
+            <div class="job-body">
+              <div class="job-head">
+                <h3>
+                  <a href="https://talktoben.ai" target="_blank" rel="noopener noreferrer">
+                    talktoben.ai
+                    <span class="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </h3>
+                <p class="job-when job-when-strong">November 2026 – Present</p>
+              </div>
+              <div class="highlights">
+                <ul>
+                  <li>
+                    Built an AI-powered portfolio that answers questions about
+                    my engineering experience, using Cursor to develop Go and
+                    Python/FastAPI APIs and TypeScript frontends in Next.js and
+                    Angular; defined the architecture and reviewed generated
+                    code and tests.
+                  </li>
+                  <li>
+                    Integrated OpenAI to stream conversational answers grounded
+                    in curated career content, with role-specific context and
+                    explicit handling of questions outside the knowledge base.
+                  </li>
+                  <li>
+                    Deployed containerized services on AWS ECS using Terraform
+                    and GitHub Actions; validated API compatibility and user
+                    workflows through contract and browser tests.
+                  </li>
+                </ul>
               </div>
             </div>
           </article>

@@ -552,6 +552,7 @@ html[data-theme="light"] .portrait {
 
 .skills,
 .experience,
+.projects,
 .internships,
 .education,
 .about-site,
@@ -561,6 +562,7 @@ html[data-theme="light"] .portrait {
 
 .skills,
 .experience,
+.projects,
 .internships,
 .education,
 .about-site {
@@ -578,6 +580,7 @@ h2 {
 
 .skills h2::after,
 .experience h2::after,
+.projects h2::after,
 .internships h2::after,
 .education h2::after,
 .about-site h2::after {
@@ -927,6 +930,10 @@ h2 {
 .job h3 {
   font-size: 1.02rem;
   letter-spacing: -0.02em;
+}
+
+.job h3 a:hover {
+  color: var(--accent);
 }
 
 .job-when {
@@ -1298,6 +1305,7 @@ h2 {
 
   .skills h2::after,
   .experience h2::after,
+  .projects h2::after,
   .internships h2::after,
   .education h2::after {
     height: 1px;
